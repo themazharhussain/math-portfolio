@@ -1,4 +1,7 @@
 import { MathTopic, ClassroomQuote, GalleryPhoto } from './types';
+import ayeshaTeachingAvatar from './assets/images/ayesha_teaching_avatar_1779507962235.png';
+import ayeshaMathsClassroom from './assets/images/ayesha_maths_classroom_1779507986101.png';
+import ayeshaSamosaMath from './assets/images/ayesha_samosa_math_1779508011804.png';
 
 export const MATH_TOPICS: MathTopic[] = [
   {
@@ -86,21 +89,21 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'photo1',
     title: 'Miss Abeeha Proposing Equations',
     description: 'Teaching kids why "X" represents the blank mystery box. Hint: "X" is usually hiding behind a samosa!',
-    src: '/src/assets/images/ayesha_teaching_avatar_1779507962235.png',
+    src: ayeshaTeachingAvatar,
     style: 'rotate-2 md:-rotate-1'
   },
   {
     id: 'photo2',
     title: 'The Dream Maths Classroom',
     description: 'Where every child has pink notebooks, colorful chalks, and a personal plate of sweet snacks for counting.',
-    src: '/src/assets/images/ayesha_maths_classroom_1779507986101.png',
+    src: ayeshaMathsClassroom,
     style: '-rotate-3 md:rotate-2 hover:scale-105 transition-transform'
   },
   {
     id: 'photo3',
     title: 'Samosa Maths & Tears',
     description: 'A diagram of students crying over counting snacks vs students happily holding their 10/10 math tests.',
-    src: '/src/assets/images/ayesha_samosa_math_1779508011804.png',
+    src: ayeshaSamosaMath,
     style: 'rotate-1 md:-rotate-2'
   }
 ];

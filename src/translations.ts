@@ -1,4 +1,7 @@
 import { MathTopic, ClassroomQuote, GalleryPhoto } from './types';
+import ayeshaTeachingAvatar from './assets/images/ayesha_teaching_avatar_1779507962235.png';
+import ayeshaMathsClassroom from './assets/images/ayesha_maths_classroom_1779507986101.png';
+import ayeshaSamosaMath from './assets/images/ayesha_samosa_math_1779508011804.png';
 
 export interface TranslationType {
   // Navigation / Headers
@@ -475,21 +478,21 @@ export const getLocalizedPhotos = (lang: 'en' | 'ur'): GalleryPhoto[] => {
         id: 'photo1',
         title: 'مساواتیں سمجھاتی ہوئی مس ابیہا',
         description: 'بچوں کو سکھاتے ہوئے کہ "X" کا مطلب کیا ہے اور یہ ہمیشہ چوری چھپے سموسے کے پیچھے کیوں چھپا ہوتا ہے۔',
-        src: '/src/assets/images/ayesha_teaching_avatar_1779507962235.png',
+        src: ayeshaTeachingAvatar,
         style: 'rotate-2 md:-rotate-1'
       },
       {
         id: 'photo2',
         title: 'خوابوں کا رنگین کلاس روم',
         description: 'جہاں ہر بچے کے پاس گلابی کاپیاں، خوشبودار رنگین چاک اور گنتی سکھانے کے لیے گرما گرم میٹھی چیزیں ہوں۔',
-        src: '/src/assets/images/ayesha_maths_classroom_1779507986101.png',
+        src: ayeshaMathsClassroom,
         style: '-rotate-3 md:rotate-2 hover:scale-105 transition-transform'
       },
       {
         id: 'photo3',
         title: 'سموسہ ریاضی کی چمکار',
         description: 'گنتے ہوئے رونے والے سست بچوں اور ۱۰/۱۰ نمبر لا کر فخر سے مسکرانے والے بچوں کی اصل تصویری شکل۔',
-        src: '/src/assets/images/ayesha_samosa_math_1779508011804.png',
+        src: ayeshaSamosaMath,
         style: 'rotate-1 md:-rotate-2'
       }
     ];
@@ -499,21 +502,21 @@ export const getLocalizedPhotos = (lang: 'en' | 'ur'): GalleryPhoto[] => {
       id: 'photo1',
       title: 'Miss Abeeha Proposing Equations',
       description: 'Teaching kids why "X" represents the blank mystery box. Hint: "X" is usually hiding behind a samosa!',
-      src: '/src/assets/images/ayesha_teaching_avatar_1779507962235.png',
+      src: ayeshaTeachingAvatar,
       style: 'rotate-2 md:-rotate-1'
     },
     {
       id: 'photo2',
       title: 'The Dream Maths Classroom',
       description: 'Where every child has pink notebooks, colorful chalks, and a personal plate of sweet snacks for counting.',
-      src: '/src/assets/images/ayesha_maths_classroom_1779507986101.png',
+      src: ayeshaMathsClassroom,
       style: '-rotate-3 md:rotate-2 hover:scale-105 transition-transform'
     },
     {
       id: 'photo3',
       title: 'Samosa Maths & Tears',
       description: 'A diagram of students crying over counting snacks vs students happily holding their 10/10 math tests.',
-      src: '/src/assets/images/ayesha_samosa_math_1779508011804.png',
+      src: ayeshaSamosaMath,
       style: 'rotate-1 md:-rotate-2'
     }
   ];

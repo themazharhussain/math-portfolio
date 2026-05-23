@@ -24,6 +24,8 @@ import ClassroomJokes from './components/ClassroomJokes';
 import GallerySection from './components/GallerySection';
 import { translations, getLocalizedTopics } from './translations';
 
+import ayeshaTeachingAvatar from './assets/images/ayesha_teaching_avatar_1779507962235.png';
+
 export default function App() {
   const [lang, setLang] = useState<'en' | 'ur'>('en');
   const [activeTopicId, setActiveTopicId] = useState<string>('addition');
@@ -270,7 +272,7 @@ export default function App() {
                   {/* Avatar Image Frame */}
                   <div className="rounded-[28px] overflow-hidden aspect-square border border-pink-100 relative bg-pink-50">
                     <img 
-                      src="/src/assets/images/ayesha_teaching_avatar_1779507962235.png" 
+                      src={ayeshaTeachingAvatar} 
                       alt="Miss Abeeha Azhar teaching portrait" 
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover select-none"
