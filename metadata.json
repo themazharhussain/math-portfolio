@@ -1,0 +1,6 @@
+{
+  "name": "Maths Teacher Portfolio",
+  "description": "A funny, modern, animated portfolio website for a 12-year-old maths teacher from Pakistan. Rich with interactive maths widgets and whimsical educational humor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
