@@ -58,15 +58,15 @@ export default function MathGame({ lang }: MathGameProps) {
   };
 
   return (
-    <div className="relative bg-white rounded-[40px] p-6 md:p-8 shadow-xl shadow-pink-100 border-4 border-pink-200 overflow-hidden">
-      {/* Absolute cute pink decorative background details */}
-      <div className="absolute right-4 top-4 bg-pink-100 text-pink-600 font-mono text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 z-10">
+    <div className="relative bg-white rounded-[32px] sm:rounded-[40px] p-5 sm:p-6 md:p-8 shadow-xl shadow-pink-100 border-4 border-pink-200 overflow-hidden">
+      {/* Level badge: inline on phones, pinned to the corner on larger screens */}
+      <div className="md:absolute md:right-4 md:top-4 mb-4 md:mb-0 inline-flex bg-pink-100 text-pink-600 font-mono text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full items-center gap-1 z-10">
         <Flame className="w-3.5 h-3.5 fill-pink-600 animate-bounce" />
         {t.enrollSub === "Let's Do Math!" ? "Math Level: Mastermind" : "ریاضی کی سطح: ماسٹر مائنڈ"}
       </div>
 
-      <h3 className="font-display text-2xl md:text-3xl text-pink-600 font-bold mb-4 flex items-center gap-2 select-text">
-        <span>🎮</span> {lang === 'ur' ? 'ابیہا کا انٹرایکٹو ریاضی لیبارٹری' : "Abeeha’s Interactive Maths Laboratory"}
+      <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-pink-600 font-bold mb-4 flex items-start gap-2 select-text md:pr-48">
+        <span className="shrink-0">🎮</span> {lang === 'ur' ? 'ابیہا کا انٹرایکٹو ریاضی لیبارٹری' : "Abeeha’s Interactive Maths Laboratory"}
       </h3>
       
       <p className="text-gray-600 text-sm md:text-base mb-6 select-text">
@@ -76,11 +76,11 @@ export default function MathGame({ lang }: MathGameProps) {
       </p>
 
       {/* Grid containing Quiz and Interactive Samosa Playground */}
-      <div className="grid md:grid-cols-12 gap-8 items-start">
+      <div className="grid lg:grid-cols-12 gap-6 md:gap-8 items-start">
         
         {/* Left Side: Dynamic Kid-Friendly Quiz (7 cols) */}
-        <div className="md:col-span-12 lg:col-span-7 bg-pink-50/50 rounded-3xl p-4 md:p-6 border-2 border-pink-105 relative">
-          <div className="flex justify-between items-center mb-4 gap-2">
+        <div className="lg:col-span-7 bg-pink-50/50 rounded-3xl p-4 md:p-6 border-2 border-pink-105 relative min-w-0">
+          <div className="flex flex-wrap justify-between items-center mb-4 gap-2">
             <span className="text-xs font-bold text-pink-400 tracking-wider uppercase font-mono">
               {lang === 'ur' ? `سوال ${currentIdx + 1} کل ${QUIZ_QUESTIONS.length} میں سے` : `Question ${currentIdx + 1} of ${QUIZ_QUESTIONS.length}`}
             </span>
@@ -157,16 +157,16 @@ export default function MathGame({ lang }: MathGameProps) {
           </AnimatePresence>
 
           {/* Buttons: Hint & Next */}
-          <div className="flex items-center justify-between gap-4 mt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mt-2">
             <button
               onClick={() => setShowHint(prev => !prev)}
-              className="text-pink-500 hover:text-pink-700 text-xs font-bold underline font-display flex items-center gap-1 cursor-pointer text-left"
+              className="text-pink-500 hover:text-pink-700 text-xs font-bold underline font-display inline-flex items-center gap-1 cursor-pointer text-start self-start"
             >
-              <HelpCircle className="w-3.5 h-3.5" />
+              <HelpCircle className="w-3.5 h-3.5 shrink-0" />
               {showHint ? t.cheatHackTitle.replace(':', '') : (lang === 'ur' ? 'کیا خفیہ اشارہ چاہیے؟' : "Need Teacher Abeeha's Secret Hint?")}
             </button>
 
-            <div className="flex gap-2 shrink-0">
+            <div className="flex gap-2 shrink-0 self-end sm:self-auto">
               <button
                 onClick={resetQuiz}
                 title="Reset statistics"
@@ -202,11 +202,11 @@ export default function MathGame({ lang }: MathGameProps) {
 
 
         {/* Right Side: Interactive Samosa Counter Playground (5 cols) */}
-        <div className="md:col-span-12 lg:col-span-5 bg-pink-100/40 rounded-3xl p-4 md:p-6 border-2 border-pink-200/50 flex flex-col justify-between min-h-[340px]">
+        <div className="lg:col-span-5 bg-pink-100/40 rounded-3xl p-4 md:p-6 border-2 border-pink-200/50 flex flex-col justify-between min-h-[340px] min-w-0">
           <div>
-            <div className="flex items-center justify-between mb-2 gap-1">
-              <h4 className="font-display font-bold text-gray-800 text-sm md:text-base flex items-center gap-1">
-                <span>🥟</span> {lang === 'ur' ? 'انٹرایکٹو سموسہ کاؤنٹر' : 'Interactive Samosa Counter'}
+            <div className="flex flex-wrap items-center justify-between mb-2 gap-2">
+              <h4 className="font-display font-bold text-gray-800 text-sm md:text-base flex items-center gap-1 min-w-0">
+                <span className="shrink-0">🥟</span> {lang === 'ur' ? 'انٹرایکٹو سموسہ کاؤنٹر' : 'Interactive Samosa Counter'}
               </h4>
               <span className="font-mono text-xs text-pink-600 font-bold bg-white px-2 py-0.5 rounded border border-pink-200 shrink-0">
                 {lang === 'ur' ? `گنتی: ${samosaCount}` : `Count: ${samosaCount}`}
@@ -245,7 +245,7 @@ export default function MathGame({ lang }: MathGameProps) {
             </div>
           </div>
 
-          <div className="flex gap-2 mt-4">
+          <div className="flex flex-col sm:flex-row gap-2 mt-4">
             <button
               onClick={addSamosa}
               className="flex-1 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white text-xs font-bold py-3 px-4 rounded-xl border-b-4 border-pink-700 active:border-b-0 active:translate-y-[4px] font-display flex items-center justify-center gap-1.5 cursor-pointer transition-all"
@@ -254,7 +254,7 @@ export default function MathGame({ lang }: MathGameProps) {
             </button>
             <button
               onClick={clearSamosas}
-              className="px-3 bg-pink-100 hover:bg-pink-250 text-pink-600 font-bold text-xs rounded-xl flex items-center justify-center cursor-pointer transition-colors"
+              className="px-3 py-3 sm:py-0 bg-pink-100 hover:bg-pink-250 text-pink-600 font-bold text-xs rounded-xl flex items-center justify-center cursor-pointer transition-colors whitespace-nowrap"
               title="Clear Plate"
             >
               {lang === 'ur' ? 'پلیٹ صاف کریں' : 'Clean Plate'}

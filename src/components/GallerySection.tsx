@@ -39,7 +39,7 @@ export default function GallerySection({ lang }: GallerySectionProps) {
         >
           {t.gallerySub}
         </motion.span>
-        <h2 className="font-display font-bold text-3xl md:text-4xl text-gray-800">
+        <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-gray-800">
           {t.galleryTitle}
         </h2>
         <p className="text-gray-500 text-sm md:text-base mt-2">
@@ -47,7 +47,7 @@ export default function GallerySection({ lang }: GallerySectionProps) {
         </p>
 
         {/* Dynamic Toggle for Doodles */}
-        <div className="flex items-center justify-center gap-2 mt-4 text-xs font-semibold text-gray-500">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs font-semibold text-gray-500">
           <span>{t.galleryDoodleToggle}</span>
           <button 
             onClick={() => setShowDoodles(!showDoodles)}
@@ -63,7 +63,7 @@ export default function GallerySection({ lang }: GallerySectionProps) {
       </div>
 
       {/* Grid containing Polaroids */}
-      <div className="grid md:grid-cols-3 gap-8 mb-10 max-w-5xl mx-auto px-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-10 max-w-5xl mx-auto px-2 sm:px-4">
         {GALLERY_PHOTOS.map((photo, index) => {
           const currentLikes = likes[photo.id] || 0;
           return (
@@ -79,14 +79,14 @@ export default function GallerySection({ lang }: GallerySectionProps) {
                 y: -10,
                 transition: { duration: 0.2 } 
               }}
-              className="bg-white p-5 pb-8 shadow-xl shadow-pink-100/40 hover:shadow-2xl border-4 border-pink-200 flex flex-col items-center relative cursor-zoom-in rounded-[32px]"
+              className="bg-white p-4 sm:p-5 pb-7 sm:pb-8 shadow-xl shadow-pink-100/40 hover:shadow-2xl border-4 border-pink-200 flex flex-col items-center relative cursor-zoom-in rounded-[28px] sm:rounded-[32px] min-w-0"
               onClick={() => setSelectedPhotoId(photo.id)}
             >
               {/* Fake blue/pink washi tape on top of the polaroid */}
               <div className="absolute top-[-10px] left-1/2 transform -translate-x-1/2 w-24 h-6 bg-pink-200/60 backdrop-blur-xs border-dashed border border-pink-300 -rotate-2 select-none pointer-events-none z-20" />
 
               {/* Image Container with Optional CSS Doodles */}
-              <div className="bg-gray-100 w-full aspect-square md:aspect-[4/3] relative rounded-md overflow-hidden border border-gray-200">
+              <div className="bg-gray-100 w-full aspect-[4/3] relative rounded-md overflow-hidden border border-gray-200">
                 <img
                   src={photo.src}
                   alt={photo.title}
@@ -119,8 +119,8 @@ export default function GallerySection({ lang }: GallerySectionProps) {
               </div>
 
               {/* Polaroid Footer */}
-              <div className="w-full mt-4 text-left font-display">
-                <div className="flex items-center justify-between gap-1">
+              <div className="w-full mt-4 text-start font-display">
+                <div className="flex items-start justify-between gap-2">
                   <h4 className="font-bold text-gray-800 text-sm md:text-base leading-tight select-text">
                     {photo.title}
                   </h4>
@@ -163,20 +163,20 @@ export default function GallerySection({ lang }: GallerySectionProps) {
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="bg-white rounded-[40px] p-4 md:p-6 max-w-3xl w-full text-left shadow-2xl border-4 border-pink-200 cursor-default"
+              className="bg-white rounded-[28px] sm:rounded-[40px] p-3 sm:p-4 md:p-6 max-w-3xl w-full text-start shadow-2xl border-4 border-pink-200 cursor-default max-h-[calc(100dvh-2rem)] overflow-y-auto"
               onClick={e => e.stopPropagation()}
             >
-              <div className="relative rounded-2xl overflow-hidden border-2 border-pink-100 max-h-[60vh] flex justify-center bg-zinc-950">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-pink-100 max-h-[55dvh] flex justify-center bg-zinc-950">
                 <img
                   src={selectedPhoto.src}
                   alt={selectedPhoto.title}
                   referrerPolicy="no-referrer"
-                  className="max-h-[60vh] w-auto object-contain"
+                  className="max-h-[55dvh] w-auto max-w-full object-contain"
                 />
               </div>
 
               <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4 font-display">
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-bold text-xl text-gray-900 select-text">
                     {selectedPhoto.title}
                   </h3>
@@ -185,7 +185,7 @@ export default function GallerySection({ lang }: GallerySectionProps) {
                   </p>
                 </div>
                 
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2 shrink-0">
                   <button
                     onClick={(e) => handleLike(selectedPhoto.id, e)}
                     className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"

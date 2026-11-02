@@ -81,7 +81,7 @@ export default function App() {
       <div className={`absolute bottom-10 ${lang === 'ur' ? 'left-10' : 'right-10'} text-pink-200/35 text-7xl font-display font-black opacity-20 select-none pointer-events-none z-0`}>=</div>
 
       {/* GORGEOUS TOP STRIP */}
-      <div className="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs md:text-sm font-bold font-sans py-2 px-4 text-center relative z-20 shadow-xs flex justify-center items-center gap-2">
+      <div className="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[11px] sm:text-xs md:text-sm font-bold font-sans py-2 px-4 text-center relative z-20 shadow-xs flex justify-center items-center gap-2">
         <span className="select-text">{t.topStrip}</span>
         <span className="hidden md:inline bg-pink-700 font-mono px-2 py-0.5 rounded text-[10px] animate-pulse">
           {t.topStripKarachi}
@@ -89,22 +89,22 @@ export default function App() {
       </div>
 
       {/* HEADER NAVIGATION */}
-      <header className="sticky top-0 bg-[#FFF0F5]/85 backdrop-blur-md z-30 border-b border-pink-100/50 py-4 px-6 md:px-12 flex items-center justify-between max-w-7xl mx-auto gap-4">
+      <header className="sticky top-0 bg-[#FFF0F5]/85 backdrop-blur-md z-30 border-b border-pink-100/50 py-3 md:py-4 px-4 sm:px-6 md:px-12 flex items-center justify-between max-w-7xl mx-auto gap-3">
         
         {/* Brand Logo and Title */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
           <motion.div 
-            className="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white text-xl font-display font-black border-2 border-white shadow-md cursor-pointer shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 bg-pink-500 rounded-full flex items-center justify-center text-white text-xl font-display font-black border-2 border-white shadow-md cursor-pointer shrink-0"
             whileHover={{ scale: 1.1, rotate: 15 }}
             onClick={() => handleLanguageChange(lang === 'en' ? 'ur' : 'en')}
           >
             {lang === 'ur' ? 'ا' : 'A'}
           </motion.div>
-          <div>
-            <span className="font-display font-extrabold text-pink-600 text-base leading-none block underline decoration-wavy decoration-pink-300 select-text">
+          <div className="min-w-0">
+            <span className="font-display font-extrabold text-pink-600 text-sm sm:text-base leading-none block underline decoration-wavy decoration-pink-300 select-text truncate">
               {t.brandAbeeha}
             </span>
-            <span className="text-[10px] font-mono text-pink-400 font-bold leading-normal select-text">
+            <span className="hidden sm:block text-[10px] font-mono text-pink-400 font-bold leading-normal select-text whitespace-nowrap">
               {t.brandWizard}
             </span>
           </div>
@@ -123,13 +123,13 @@ export default function App() {
         </nav>
 
         {/* CUTE ANIMATED PINK LANGUAGE SWITCHER (DESKTOP & MOBILE) */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div className="relative bg-pink-100 p-1 rounded-full flex items-center shadow-inner border border-pink-250 shrink-0">
             <button 
               onClick={() => handleLanguageChange('en')}
-              className={`relative px-3 py-1 rounded-full text-[11px] font-display font-extrabold tracking-wider transition-colors z-10 select-none cursor-pointer ${lang === 'en' ? 'text-white' : 'text-pink-500 hover:text-pink-600'}`}
+              className={`relative px-2 sm:px-3 py-1 rounded-full text-[11px] font-display font-extrabold tracking-wider transition-colors z-10 select-none cursor-pointer whitespace-nowrap ${lang === 'en' ? 'text-white' : 'text-pink-500 hover:text-pink-600'}`}
             >
-              EN 🇬🇧
+              EN<span className="hidden sm:inline"> 🇬🇧</span>
               {lang === 'en' && (
                 <motion.div 
                   layoutId="activeLang"
@@ -140,9 +140,9 @@ export default function App() {
             </button>
             <button 
               onClick={() => handleLanguageChange('ur')}
-              className={`relative px-3 py-1 rounded-full text-[11px] font-display font-extrabold tracking-wider transition-colors z-10 select-none cursor-pointer ${lang === 'ur' ? 'text-white' : 'text-pink-500'}`}
+              className={`relative px-2 sm:px-3 py-1 rounded-full text-[11px] font-display font-extrabold tracking-wider transition-colors z-10 select-none cursor-pointer whitespace-nowrap ${lang === 'ur' ? 'text-white' : 'text-pink-500'}`}
             >
-              اردو 🇵🇰
+              اردو<span className="hidden sm:inline"> 🇵🇰</span>
               {lang === 'ur' && (
                 <motion.div 
                   layoutId="activeLang"
@@ -156,7 +156,7 @@ export default function App() {
           {/* Quick Enroll Mobile Icon */}
           <a 
             href="#enroll" 
-            className="lg:hidden bg-pink-500 hover:bg-pink-600 text-white font-display font-bold text-[11px] py-1.5 px-3 rounded-full shadow-xs shrink-0"
+            className="lg:hidden bg-pink-500 hover:bg-pink-600 text-white font-display font-bold text-[11px] py-1.5 px-3 rounded-full shadow-xs shrink-0 whitespace-nowrap"
           >
             {t.navEnrollKid.replace('Enroll Kid', 'Enroll')}
           </a>
@@ -173,21 +173,21 @@ export default function App() {
           transition={{ duration: 0.3 }}
         >
           {/* SECTION 1: HERO */}
-          <section id="hero" className="relative pt-12 pb-16 md:py-24 max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center z-10">
+          <section id="hero" className="relative pt-10 pb-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 md:gap-12 items-center z-10">
             
             {/* Left Side Texts */}
-            <div className={`md:col-span-7 ${lang === 'ur' ? 'text-center md:text-right' : 'text-center md:text-left'}`}>
+            <div className={`lg:col-span-7 min-w-0 ${lang === 'ur' ? 'text-center lg:text-right' : 'text-center lg:text-left'}`}>
               <motion.div 
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-rose-100 text-rose-700 font-display font-extrabold text-[11px] md:text-xs px-4 py-1.5 rounded-full inline-flex items-center gap-1.5 mb-4 border border-rose-250 max-w-full"
+                className="bg-rose-100 text-rose-700 font-display font-extrabold text-[11px] md:text-xs px-4 py-1.5 rounded-full inline-flex items-center gap-1.5 mb-4 border border-rose-250 max-w-full text-center"
               >
                 <Sparkles className="w-3.5 h-3.5 fill-rose-600 animate-spin shrink-0" />
                 <span className="select-text">{t.heroBadge}</span>
               </motion.div>
 
               {/* Epic Main Headline with Warm Artistic Flair Gradients */}
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-[1.25] tracking-tight">
+              <h1 className="font-display font-extrabold text-[2rem] sm:text-5xl md:text-6xl text-gray-900 leading-[1.2] md:leading-[1.25] tracking-tight [overflow-wrap:anywhere]">
                 {t.heroHeaderPart1} <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-400 italic font-black">
                   {t.heroHeaderPart2}
@@ -197,12 +197,12 @@ export default function App() {
                 </span>
               </h1>
 
-              <p className="text-gray-600 text-sm md:text-lg mt-6 leading-relaxed max-w-2xl select-text">
+              <p className="text-gray-600 text-sm md:text-lg mt-6 leading-relaxed max-w-2xl mx-auto lg:mx-0 select-text">
                 {t.heroParagraph}
               </p>
 
               {/* CTA Buttons row */}
-              <div className={`flex flex-col sm:flex-row gap-4 mt-8 justify-center ${lang === 'ur' ? 'md:justify-start' : 'md:justify-start'}`}>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8 justify-center lg:justify-start">
                 <a 
                   href="#enroll" 
                   className="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-display font-extrabold text-sm py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -219,7 +219,7 @@ export default function App() {
               </div>
 
               {/* Social Proof Stats */}
-              <div className="grid grid-cols-3 gap-4 mt-12 border-t border-pink-100/80 pt-6 max-w-lg">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-10 md:mt-12 border-t border-pink-100/80 pt-6 max-w-lg mx-auto lg:mx-0">
                 <div>
                   <span className="font-display font-black text-2xl md:text-3xl text-pink-600 block select-text">
                     {t.heroStatTears}
@@ -248,7 +248,7 @@ export default function App() {
             </div>
 
             {/* Right Side: Cute Visual Framed Collage with Artistic Flair */}
-            <div className="md:col-span-12 lg:col-span-5 flex justify-center relative">
+            <div className="lg:col-span-5 flex justify-center relative">
               
               {/* Animated colorful backdrop circles */}
               <div className="absolute w-72 h-72 bg-pink-250/30 rounded-full blur-2xl z-0" />
@@ -258,7 +258,7 @@ export default function App() {
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
                 animate={{ opacity: 1, scale: 1, rotate: 2 }}
-                className="bg-pink-500 rounded-[40px] p-2.5 shadow-2xl relative z-10 w-full max-w-[340px] md:max-w-none hover:rotate-1 transition-transform cursor-pointer group"
+                className="bg-pink-500 rounded-[32px] sm:rounded-[40px] p-2.5 shadow-2xl relative z-10 w-full max-w-[340px] md:max-w-[420px] lg:max-w-none hover:rotate-1 transition-transform cursor-pointer group"
                 onClick={() => playVoicePhrase(lang === 'ur' ? "“سست دماغ ہمارے گھرانے میں سختی سے ممنوع ہیں!”" : "“Lazy brains are strictly forbidden in this household!”")}
               >
                 {/* Stamp Detail */}
@@ -267,7 +267,7 @@ export default function App() {
                 </div>
 
                 {/* Inner avatar background wrapper */}
-                <div className="w-full h-full rounded-[34px] bg-white overflow-hidden relative p-4 pb-6 flex flex-col justify-between">
+                <div className="w-full h-full rounded-[26px] sm:rounded-[34px] bg-white overflow-hidden relative p-3 sm:p-4 pb-6 flex flex-col justify-between">
                   
                   {/* Avatar Image Frame */}
                   <div className="rounded-[28px] overflow-hidden aspect-square border border-pink-100 relative bg-pink-50">
@@ -287,7 +287,7 @@ export default function App() {
                     <span className="text-[10px] uppercase tracking-wider text-pink-400 font-semibold block mb-1 select-text">
                       {t.heroTeacherCreator}
                     </span>
-                    <h3 className="font-extrabold text-2xl text-slate-800 italic underline decoration-wavy decoration-pink-300 select-text">
+                    <h3 className="font-extrabold text-xl sm:text-2xl text-slate-800 italic underline decoration-wavy decoration-pink-300 select-text">
                       {lang === 'ur' ? 'مس ابیہا، ۱۲' : 'Miss Abeeha, 12'}
                     </h3>
                     <p className="text-pink-505 text-xs font-bold mt-1.5 select-text">
@@ -301,7 +301,7 @@ export default function App() {
                           initial={{ scale: 0.8, opacity: 0, y: 10 }}
                           animate={{ scale: 1, opacity: 1, y: 0 }}
                           exit={{ scale: 0.8, opacity: 0, y: 5 }}
-                          className="absolute bottom-[105%] left-1/2 transform -translate-x-1/2 bg-neutral-900 text-white text-xs py-3 px-4 rounded-2xl w-64 text-center shadow-2xl pointer-events-none z-30 font-sans leading-relaxed"
+                          className="absolute bottom-[105%] left-1/2 transform -translate-x-1/2 bg-neutral-900 text-white text-xs py-3 px-4 rounded-2xl w-[min(16rem,calc(100vw-4rem))] text-center shadow-2xl pointer-events-none z-30 font-sans leading-relaxed"
                         >
                           {voiceStatus}
                           <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-x-8 border-x-transparent border-t-8 border-t-neutral-900" />
@@ -318,7 +318,7 @@ export default function App() {
                 </div>
 
                 {/* Corner yellow sticker badge */}
-                <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-yellow-300 rounded-2xl rotate-12 flex items-center justify-center text-3xl shadow-lg shadow-yellow-250/50 hover:scale-115 transition-transform z-20">
+                <div className="absolute -bottom-3 -right-2 sm:-bottom-4 sm:-right-4 w-14 h-14 sm:w-16 sm:h-16 bg-yellow-300 rounded-2xl rotate-12 flex items-center justify-center text-2xl sm:text-3xl shadow-lg shadow-yellow-250/50 hover:scale-115 transition-transform z-20">
                   🇵🇰
                 </div>
               </motion.div>
@@ -327,15 +327,15 @@ export default function App() {
 
           {/* SECTION 2: ABOUT */}
           <section id="about" className="py-16 md:py-24 bg-pink-100/20 relative">
-            <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 md:gap-12 items-center">
               
               {/* Left: Illustrated quote board or credentials */}
-              <div className="md:col-span-12 lg:col-span-5 order-2 lg:order-1">
+              <div className="lg:col-span-5 order-2 lg:order-1 min-w-0">
                 <motion.div 
                   initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  className="bg-white rounded-[40px] p-8 border-4 border-pink-200 shadow-xl shadow-pink-100 relative overflow-hidden"
+                  className="bg-white rounded-[32px] sm:rounded-[40px] p-5 sm:p-8 border-4 border-pink-200 shadow-xl shadow-pink-100 relative overflow-hidden"
                 >
                   <div className="absolute -right-10 -bottom-10 text-9xl font-display font-black text-pink-100/60 -z-0 select-none">
                     {lang === 'ur' ? '۱۲' : '12'}
@@ -368,11 +368,11 @@ export default function App() {
               </div>
 
               {/* Right: Rich Narrative */}
-              <div className={`md:col-span-12 lg:col-span-7 order-1 lg:order-2 ${lang === 'ur' ? 'text-right' : 'text-left'}`}>
+              <div className={`lg:col-span-7 order-1 lg:order-2 min-w-0 ${lang === 'ur' ? 'text-right' : 'text-left'}`}>
                 <span className="bg-pink-100 text-pink-750 font-display font-extrabold text-xs px-4 py-1.5 rounded-full inline-block mb-3">
                   {t.aboutSub}
                 </span>
-                <h2 className="font-display font-extrabold text-3xl md:text-4xl text-slate-800 leading-snug">
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-slate-800 leading-snug">
                   {t.aboutTitle}
                 </h2>
                 
@@ -383,7 +383,7 @@ export default function App() {
                   {t.aboutP2}
                 </p>
                 
-                <div className="bg-white border-2 border-pink-100 rounded-[32px] p-6 shadow-lg shadow-pink-50 mt-6 flex items-start gap-3">
+                <div className="bg-white border-2 border-pink-100 rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 shadow-lg shadow-pink-50 mt-6 flex items-start gap-3">
                   <div className="w-10 h-10 rounded-full bg-pink-100/55 flex items-center justify-center text-rose-500 text-lg shrink-0 select-none">
                     🇵🇰
                   </div>
@@ -402,13 +402,13 @@ export default function App() {
           </section>
 
           {/* SECTION 3: WHAT SHE TEACHES */}
-          <section id="syllabus" className="py-16 md:py-24 max-w-7xl mx-auto px-6">
+          <section id="syllabus" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6">
             
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="bg-pink-100 text-pink-600 font-display font-bold text-xs px-4 py-1.5 rounded-full inline-block mb-3 uppercase tracking-wider">
                 {t.curriculumSub}
               </span>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-gray-800">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-gray-800">
                 {t.curriculumTitle}
               </h2>
               <p className="text-gray-500 text-sm md:text-base mt-2">
@@ -417,10 +417,10 @@ export default function App() {
             </div>
 
             {/* Dynamic Interactive Card Grid */}
-            <div className="grid md:grid-cols-12 gap-8 items-start">
+            <div className="grid lg:grid-cols-12 gap-6 md:gap-8 items-start">
               
               {/* Left Cards List (5 rows) */}
-              <div className="md:col-span-12 lg:col-span-5 flex flex-col gap-4">
+              <div className="lg:col-span-5 flex flex-col gap-3 md:gap-4 min-w-0">
                 {MATH_TOPICS.map((topic) => {
                   const isSelected = activeTopicId === topic.id;
                   return (
@@ -430,7 +430,7 @@ export default function App() {
                         setActiveTopicId(topic.id);
                         playVoicePhrase(lang === 'ur' ? `“آئیں مس ابیہا کے ساتھ ${topic.title} سیکھیں!”` : `“Let's master ${topic.title}!”`);
                       }}
-                      className={`w-full text-start p-4 rounded-[32px] transition-all border-2 flex items-center gap-4 cursor-pointer ${
+                      className={`w-full text-start p-3.5 sm:p-4 rounded-[24px] sm:rounded-[32px] transition-all border-2 flex items-center gap-3 sm:gap-4 cursor-pointer ${
                         isSelected 
                           ? 'bg-gradient-to-r from-pink-500 to-rose-600 border-pink-600 text-white shadow-md shadow-pink-200' 
                           : 'bg-white border-pink-100 text-gray-700 hover:border-pink-300 hover:bg-pink-100/15'
@@ -438,7 +438,7 @@ export default function App() {
                       whileHover={{ x: lang === 'ur' ? -5 : 5 }}
                     >
                       <span className="text-2xl shrink-0">{topic.emoji}</span>
-                      <div className="flex-1 font-display">
+                      <div className="flex-1 min-w-0 font-display">
                         <strong className="block text-sm md:text-base select-text">{topic.title}</strong>
                         <span className={`text-[10px] uppercase font-bold tracking-wider font-mono ${isSelected ? 'text-pink-100' : 'text-gray-400'}`}>
                           {topic.difficulty}
@@ -450,7 +450,7 @@ export default function App() {
               </div>
 
               {/* Right Detailed Blackboard with rounded-[40px] and thick border */}
-              <div className="md:col-span-12 lg:col-span-7">
+              <div className="lg:col-span-7 min-w-0">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTopicId}
@@ -458,18 +458,18 @@ export default function App() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-neutral-900 text-white rounded-[40px] p-6 md:p-8 shadow-xl border-4 border-pink-200 relative min-h-[365px] flex flex-col justify-between"
+                    className="bg-neutral-900 text-white rounded-[32px] sm:rounded-[40px] p-5 pt-8 sm:p-6 sm:pt-9 md:p-8 md:pt-10 shadow-xl border-4 border-pink-200 relative min-h-[365px] flex flex-col justify-between"
                   >
                     {/* Board wooden frame indicators */}
-                    <div className="absolute top-2 left-2 right-2 border-b border-white/5 pb-2 text-center text-[10px] font-mono text-zinc-500 select-none uppercase">
+                    <div className="absolute top-2 left-3 right-3 border-b border-white/5 pb-2 text-center text-[10px] font-mono text-zinc-500 select-none uppercase truncate">
                       {t.blackboardTitle}
                     </div>
 
                     <div className="mt-4">
                       {/* Topic Title */}
                       <div className="flex items-center gap-3 mb-4">
-                        <span className="text-4xl shrink-0">{activeTopic.emoji}</span>
-                        <h3 className="font-display font-extrabold text-2xl text-pink-300 select-text">
+                        <span className="text-3xl sm:text-4xl shrink-0">{activeTopic.emoji}</span>
+                        <h3 className="font-display font-extrabold text-xl sm:text-2xl text-pink-300 select-text min-w-0">
                           {activeTopic.title}
                         </h3>
                       </div>
@@ -490,7 +490,7 @@ export default function App() {
 
                     {/* Chalkboard Footer */}
                     <div className="border-t border-zinc-800 pt-4 flex items-center justify-between gap-4 text-xs font-mono text-pink-300">
-                      <div className="flex items-center gap-1.5 select-text">
+                      <div className="flex items-start gap-1.5 select-text">
                         <span className="text-base">🍰</span>
                         <span>{t.funFactTitle}{activeTopic.funFact}</span>
                       </div>
@@ -510,24 +510,24 @@ export default function App() {
 
           {/* SECTION 4: FUNNY CLASSROOM */}
           <section id="quotes" className="py-16 md:py-24 bg-pink-50/30">
-            <div className="max-w-7xl mx-auto px-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <ClassroomJokes lang={lang} />
             </div>
           </section>
 
           {/* SECTION 5: GALLERY */}
           <section id="gallery" className="py-16 md:py-24">
-            <div className="max-w-7xl mx-auto px-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <GallerySection lang={lang} />
             </div>
           </section>
 
           {/* SECTION 6: CONTACT & ENROLLMENT */}
-          <section id="enroll" className="py-16 md:py-24 max-w-5xl mx-auto px-6 z-10 relative">
-            <div className="bg-white rounded-[40px] overflow-hidden border-4 border-pink-200 shadow-xl shadow-pink-100/40 grid md:grid-cols-12">
+          <section id="enroll" className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 z-10 relative">
+            <div className="bg-white rounded-[32px] sm:rounded-[40px] overflow-hidden border-4 border-pink-200 shadow-xl shadow-pink-100/40 grid md:grid-cols-12">
               
               {/* Left Side styling panel */}
-              <div className="md:col-span-5 bg-gradient-to-tr from-pink-500 to-rose-600 p-8 text-white flex flex-col justify-between relative">
+              <div className="md:col-span-5 bg-gradient-to-tr from-pink-500 to-rose-600 p-6 sm:p-8 text-white flex flex-col justify-between relative min-w-0">
                 <div className="absolute inset-0 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none" />
                 
                 <div>
@@ -563,7 +563,7 @@ export default function App() {
               </div>
 
               {/* Right Side Input Form */}
-              <div className="md:col-span-7 p-6 md:p-8">
+              <div className="md:col-span-7 p-5 sm:p-6 md:p-8 min-w-0">
                 <AnimatePresence mode="wait">
                   {!contactSuccess ? (
                     <motion.form 
@@ -593,10 +593,10 @@ export default function App() {
                         />
                       </div>
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid sm:grid-cols-2 gap-4">
                         {/* Kid Age selecting list */}
                         <div>
-                          <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">
+                          <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1 truncate">
                             {t.enrollAgeLab}
                           </label>
                           <select
@@ -612,7 +612,7 @@ export default function App() {
 
                         {/* Fun Kid's Hobby Hobby selection */}
                         <div>
-                          <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">
+                          <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1 truncate">
                             {t.enrollHobbyLab}
                           </label>
                           <select
@@ -681,12 +681,12 @@ export default function App() {
           </section>
 
           {/* FOOTER */}
-          <footer className="border-t border-pink-100 bg-white/60 py-12 px-6 relative z-10 text-center text-sm text-gray-500 font-display">
+          <footer className="border-t border-pink-100 bg-white/60 py-12 px-4 sm:px-6 relative z-10 text-center text-sm text-gray-500 font-display">
             <div className="max-w-7xl mx-auto flex flex-col items-center gap-4">
               
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center gap-2 flex-wrap">
                 <span className="text-xl shrink-0 select-none">🎒</span>
-                <span className="font-black text-pink-600 text-base select-text">
+                <span className="font-black text-pink-600 text-sm sm:text-base select-text">
                   {lang === 'ur' ? 'مس ابیہا کی کراچی ریاضی اکیڈمی' : 'Miss Abeeha’s Karachi Maths Academy'}
                 </span>
               </div>

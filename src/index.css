@@ -16,6 +16,17 @@
   font-family: "Noto Sans Arabic", sans-serif !important;
 }
 
+/* Urdu glyphs are missing from the Latin display/mono fonts, so every
+   utility that sets a font falls back to the Arabic face in RTL mode. */
+[dir="rtl"] .font-sans,
+[dir="rtl"] .font-display,
+[dir="rtl"] .font-mono,
+[dir="rtl"] select,
+[dir="rtl"] input,
+[dir="rtl"] button {
+  font-family: "Noto Sans Arabic", sans-serif !important;
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);

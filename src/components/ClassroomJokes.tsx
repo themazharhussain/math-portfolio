@@ -25,7 +25,7 @@ export default function ClassroomJokes({ lang }: ClassroomJokesProps) {
         >
           {t.jokeSub}
         </motion.span>
-        <h2 className="font-display font-bold text-3xl md:text-4xl text-gray-800">
+        <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-gray-800">
           {t.jokeTitle}
         </h2>
         <p className="text-gray-500 text-sm md:text-base mt-2">
@@ -34,7 +34,7 @@ export default function ClassroomJokes({ lang }: ClassroomJokesProps) {
       </div>
 
       {/* Grid of quotes */}
-      <div className="grid md:grid-cols-3 gap-6 mb-10">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mb-10">
         {CLASSROOM_QUOTES.map((item, index) => {
           const isActive = activeReactionId === item.id;
           return (
@@ -45,7 +45,7 @@ export default function ClassroomJokes({ lang }: ClassroomJokesProps) {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              className="bg-white rounded-[32px] p-6 border-4 border-pink-200/80 shadow-lg shadow-pink-100/50 hover:shadow-xl relative flex flex-col justify-between overflow-hidden cursor-pointer"
+              className="bg-white rounded-[28px] sm:rounded-[32px] p-5 sm:p-6 border-4 border-pink-200/80 shadow-lg shadow-pink-100/50 hover:shadow-xl relative flex flex-col justify-between overflow-hidden cursor-pointer min-w-0"
               onClick={() => {
                 setActiveReactionId(isActive ? null : item.id);
                 setCustomFeedback(null);
@@ -58,7 +58,7 @@ export default function ClassroomJokes({ lang }: ClassroomJokesProps) {
 
               <div>
                 <Quote className="w-8 h-8 text-pink-400 mb-4 opacity-75" />
-                <blockquote className="font-display font-bold text-lg md:text-xl text-gray-800 leading-snug mb-3 select-text">
+                <blockquote className="font-display font-bold text-base sm:text-lg md:text-xl text-gray-800 leading-snug mb-3 select-text pr-8 sm:pr-10">
                   “{item.quote}”
                 </blockquote>
                 <p className="text-xs text-pink-400 font-mono italic mb-6">
@@ -102,13 +102,13 @@ export default function ClassroomJokes({ lang }: ClassroomJokesProps) {
         initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
-        className="bg-gradient-to-r from-pink-500 to-rose-500 rounded-[40px] border-4 border-pink-200 p-6 md:p-8 text-white relative shadow-xl shadow-pink-100/40 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6"
+        className="bg-gradient-to-r from-pink-500 to-rose-500 rounded-[32px] sm:rounded-[40px] border-4 border-pink-200 p-5 sm:p-6 md:p-8 text-white relative shadow-xl shadow-pink-100/40 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6"
       >
         <div className="absolute right-[-10%] top-[-10%] w-60 h-60 bg-pink-400/20 rounded-full blur-[100px] pointer-events-none" />
         
-        <div className="max-w-xl text-center md:text-left">
-          <h3 className="font-display font-bold text-2xl md:text-3xl flex items-center justify-center md:justify-start gap-2 mb-2">
-            <span>🚨</span> {t.soundboardTitle}
+        <div className="max-w-xl text-center md:text-left min-w-0">
+          <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl flex items-center justify-center md:justify-start gap-2 mb-2">
+            <span className="shrink-0">🚨</span> <span>{t.soundboardTitle}</span>
           </h3>
           <p className="text-pink-100 text-xs md:text-sm leading-relaxed">
             {t.soundboardDesc}
@@ -116,7 +116,7 @@ export default function ClassroomJokes({ lang }: ClassroomJokesProps) {
         </div>
 
         {/* Reaction Action Buttons */}
-        <div className="flex flex-col gap-3 w-full md:w-auto min-w-[280px]">
+        <div className="flex flex-col gap-3 w-full md:w-auto md:min-w-[280px] shrink-0">
           <div className="grid grid-cols-2 gap-2">
             {customReactions.map((react, i) => (
               <motion.button
