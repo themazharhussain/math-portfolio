@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Miss Abeeha's Maths: playful tutor portfolio
 
-# Run and deploy your AI Studio app
+A bright, animated portfolio site for a young maths tutor in Pakistan who runs fun classes for small children. It has interactive maths widgets and is available in English and Urdu. It is built with React 19, Vite and Tailwind CSS v4.
 
-This contains everything you need to run your app locally.
+**Live demo:** https://abeeha-portfolio.vercel.app
 
-View your app in AI Studio: https://ai.studio/apps/356eb2a2-bd33-485a-9194-6b9482149507
+## Screenshots
 
-## Run Locally
+![Home](docs/screenshots/home-desktop.png)
 
-**Prerequisites:**  Node.js
+<p align="center">
+  <img src="docs/screenshots/home-mobile.png" width="280" alt="Home on mobile" />
+</p>
 
+## Features
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **Language switch:** English and Urdu (اردو), with all copy kept in `translations.ts`.
+- **Interactive maths quiz game** (`MathGame`) and a classroom-jokes widget.
+- **Visual details:** floating maths symbols in the background, a photo gallery, and a "tap the card" teacher profile.
+- Motion animations and a fully responsive layout.
+
+## Tech stack
+
+React 19 · TypeScript · Vite 6 · Tailwind CSS v4 · Motion · Lucide icons · deployed on Vercel
+
+## Run locally
+
+```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # output in dist/
+npm run lint      # type check
+```
